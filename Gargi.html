@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>For Gargi — A Little Magic ✨</title>
+
+    <style>
+         :root {
+            --bg1: #ff9a9e;
+            --bg2: #fad0c4;
+            --btn1: #7F00FF;
+            --btn2: #E100FF;
+            --text: #ffffff;
+            --shadow: rgba(0, 0, 0, .25);
+            --glass: rgba(255, 255, 255, .12);
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            height: 100%
+        }
+        
+        body {
+            margin: 0;
+            color: var(--text);
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial;
+            background: linear-gradient(135deg, var(--bg1), var(--bg2));
+            background-size: 200% 200%;
+            animation: gradientShift 12s ease-in-out infinite;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%
+            }
+            50% {
+                background-position: 100% 50%
+            }
+            100% {
+                background-position: 0% 50%
+            }
+        }
+        
+        .stage {
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        
+        .card {
+            width: min(920px, 92vw);
+            padding: 32px 24px;
+            border-radius: 28px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .08));
+            backdrop-filter: blur(12px);
+            box-shadow: 0 18px 50px -12px var(--shadow);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, .18);
+        }
+        
+        .title {
+            font-weight: 800;
+            letter-spacing: .4px;
+            margin: 0 0 10px;
+            font-size: clamp(28px, 5vw, 44px);
+            text-shadow: 0 6px 20px var(--shadow);
+        }
+        
+        .subtitle {
+            margin: 0;
+            opacity: .9;
+            font-size: clamp(14px, 2.8vw, 18px)
+        }
+        
+        .stack {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: center
+        }
+        
+        .btn {
+            --glow: rgba(255, 255, 255, .55);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .6rem;
+            padding: 14px 22px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: clamp(16px, 3.6vw, 18px);
+            font-weight: 700;
+            letter-spacing: .2px;
+            color: #fff;
+            text-decoration: none;
+            user-select: none;
+            outline: none;
+            background-image: linear-gradient(135deg, var(--btn1), var(--btn2));
+            box-shadow: 0 10px 24px -8px var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, .25);
+            transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 16px 30px -10px var(--shadow), 0 0 16px -2px var(--glow)
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+            filter: brightness(.98)
+        }
+        
+        .ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, .35);
+            box-shadow: none
+        }
+        
+        .progress {
+            margin-top: 10px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .35);
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, .15) inset;
+        }
+        
+        .dot.active {
+            background: #fff
+        }
+        /* Reveal Area */
+        
+        #reveal {
+            display: none;
+        }
+        
+        .big {
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 0 0 12px;
+            font-size: clamp(30px, 6.5vw, 54px);
+        }
+        
+        .type {
+            display: inline-block;
+            border-right: 2px solid rgba(255, 255, 255, .8);
+            white-space: nowrap;
+            overflow: hidden
+        }
+        
+        .message {
+            font-size: clamp(15px, 3.5vw, 18px);
+            opacity: .95
+        }
+        
+        .ribbon {
+            margin: 18px auto 8px;
+            width: 86px;
+            height: 4px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #fff, rgba(255, 255, 255, .3));
+        }
+        /* Slideshow */
+        
+        .slideshow {
+            width: 100%;
+            margin-top: 22px;
+            position: relative;
+            height: min(54vh, 420px);
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, .14);
+        }
+        
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 900ms ease-in-out, transform 1200ms ease-in-out;
+            transform: scale(1.02);
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: scale(1)
+        }
+        
+        .slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .counter {
+            position: absolute;
+            right: 12px;
+            bottom: 10px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, .35);
+            font-size: 13px
+        }
+        /* Fireworks Canvas */
+        
+        canvas.fx {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0
+        }
+        /* Confetti */
+        
+        .confetti {
+            position: fixed;
+            top: -10px;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 2;
+            animation: fall linear forwards;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg)
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg)
+            }
+        }
+        
+        footer {
+            margin-top: 18px;
+            opacity: .7;
+            font-size: 12px
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Decorative fireworks canvas -->
+    <canvas id="fireworks" class="fx"></canvas>
+
+    <section class="stage" id="stage">
+        <div class="card" id="card">
+            <h1 class="title">A Gentle Little Quest for <span style="white-space:nowrap">Gargi ✨</span></h1>
+            <p class="subtitle">Unlock each step to discover something made just for you.</p>
+
+            <div class="stack" id="stack">
+                <!-- Step 1 -->
+                <button class="btn" id="btn1">✨ Unlock Surprise</button>
+
+                <div class="progress" aria-hidden="true">
+                    <span class="dot active" id="d1"></span><span class="dot" id="d2"></span><span class="dot" id="d3"></span>
+                </div>
+
+                <button class="btn ghost" id="hint" style="display:none">psst… almost there 😉</button>
+            </div>
+
+            <!-- Reveal -->
+            <div id="reveal">
+                <h2 class="big"><span class="type" id="typed"></span></h2>
+                <div class="ribbon"></div>
+                <p class="message" id="msg">
+                    You light up rooms without trying, make ordinary moments feel warm, and turn little days into big memories. Today is all yours—may it overflow with laughter, peace, and the kind of joy that lingers. 💫
+                    <br><br><strong>– With lots of love, Vaibhav</strong>
+                </p>
+
+                <div class="slideshow" id="show">
+                    <!-- slides injected by JS -->
+                    <div class="counter" id="count">1 / 7</div>
+                </div>
+
+                <footer>Made with love for Gargi · Happy Birthday 🎉</footer>
+            </div>
+        </div>
+    </section>
+
+    <!-- Background Music -->
+    <audio id="bgm" preload="auto">
+  <source src="music.mp3" type="audio/mp3" />
+</audio>
+
+    <script>
+        // ----------- Stepper Buttons -----------
+        const stack = document.getElementById('stack');
+        const hint = document.getElementById('hint');
+        const d1 = document.getElementById('d1'),
+            d2 = document.getElementById('d2'),
+            d3 = document.getElementById('d3');
+
+        let step = 1;
+
+        const btn1 = document.getElementById('btn1');
+        btn1.addEventListener('click', () => {
+            step = 2;
+            d2.classList.add('active');
+            btn1.remove();
+            showBtn2();
+            hint.style.display = 'inline-flex';
+        });
+
+        function showBtn2() {
+            const b = document.createElement('button');
+            b.className = 'btn';
+            b.id = 'btn2';
+            b.textContent = '🎁 Open Next Secret';
+            b.addEventListener('click', () => {
+                step = 3;
+                d3.classList.add('active');
+                b.remove();
+                hint.textContent = 'last gate… promise ❤️';
+                showBtn3();
+            });
+            stack.prepend(b);
+        }
+
+        function showBtn3() {
+            const b = document.createElement('button');
+            b.className = 'btn';
+            b.id = 'btn3';
+            b.textContent = '💖 Final Treasure';
+            b.addEventListener('click', grandReveal);
+            stack.prepend(b);
+        }
+
+        // ----------- Grand Reveal -----------
+        const reveal = document.getElementById('reveal');
+        const card = document.getElementById('card');
+        const stage = document.getElementById('stage');
+        const audio = document.getElementById('bgm');
+
+        async function grandReveal() {
+            // Hide stepper
+            stack.remove();
+            // Show reveal
+            reveal.style.display = 'block';
+            typeLine("Happy Birthday, Gargi! 🎉", document.getElementById('typed'), 38);
+            startConfetti();
+            startFireworks();
+            // Start music after user gesture (mobile-safe)
+            try {
+                await audio.play();
+            } catch (e) { /* ignored */ }
+            initSlideshow();
+        }
+
+        // ----------- Typewriter -----------
+        function typeLine(text, el, speed = 40) {
+            el.textContent = '';
+            let i = 0;
+            const tick = () => {
+                if (i <= text.length) {
+                    el.textContent = text.slice(0, i);
+                    i++;
+                    setTimeout(tick, speed);
+                } else {
+                    // stop caret after a moment
+                    setTimeout(() => {
+                        el.style.borderRightColor = 'transparent';
+                    }, 1500);
+                }
+            };
+            tick();
+        }
+
+        // ----------- Slideshow -----------
+        const photos = [
+            'photo1.jpg', 'photo2.jpg', 'photo3.jpg', 'photo4.jpg',
+            'photo5.jpg', 'photo6.jpg', 'photo7.jpg'
+        ];
+
+        function preload(src) {
+            const i = new Image();
+            i.src = src;
+        }
+        photos.forEach(preload);
+
+        let idx = 0,
+            timer;
+
+        function initSlideshow() {
+            const box = document.getElementById('show');
+            const counter = document.getElementById('count');
+            // Create slides
+            photos.forEach((src, i) => {
+                const s = document.createElement('div');
+                s.className = 'slide' + (i === 0 ? ' active' : '');
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = 'Gargi ' + (i + 1);
+                s.appendChild(img);
+                box.appendChild(s);
+            });
+            counter.textContent = `1 / ${photos.length}`;
+            timer = setInterval(nextSlide, 3200);
+            box.addEventListener('click', nextSlide); // allow manual tap
+        }
+
+        function nextSlide() {
+            const slides = [...document.querySelectorAll('.slide')];
+            slides[idx].classList.remove('active');
+            idx = (idx + 1) % slides.length;
+            slides[idx].classList.add('active');
+            document.getElementById('count').textContent = `${idx+1} / ${slides.length}`;
+        }
+
+        // ----------- Confetti -----------
+        function startConfetti() {
+            const make = () => {
+                const n = document.createElement('div');
+                n.className = 'confetti';
+                n.style.left = (Math.random() * 100) + 'vw';
+                n.style.width = n.style.height = (6 + Math.random() * 10) + 'px';
+                n.style.background = `hsl(${Math.random()*360},100%,55%)`;
+                n.style.animationDuration = (2 + Math.random() * 3) + 's';
+                n.style.transform = `rotate(${Math.random()*360}deg)`;
+                document.body.appendChild(n);
+                setTimeout(() => n.remove(), 5200);
+            };
+            // burst + continuous trickle
+            for (let i = 0; i < 60; i++) setTimeout(make, i * 20);
+            setInterval(make, 180);
+        }
+
+        // ----------- Fireworks -----------
+        const fw = document.getElementById('fireworks');
+        const ctx = fw.getContext('2d');
+
+        function resize() {
+            fw.width = innerWidth;
+            fw.height = innerHeight;
+        }
+        addEventListener('resize', resize);
+        resize();
+
+        function startFireworks() {
+            let particles = [];
+
+            function boom(x, y, color, count = 70, spread = 6) {
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * spread + 2;
+                    particles.push({
+                        x,
+                        y,
+                        dx: Math.cos(angle) * speed,
+                        dy: Math.sin(angle) * speed,
+                        life: 70 + Math.random() * 20,
+                        color,
+                        size: 2 + Math.random() * 2
+                    });
+                }
+            }
+
+            function loop() {
+                ctx.fillStyle = 'rgba(0,0,0,0.2)';
+                ctx.fillRect(0, 0, fw.width, fw.height);
+                particles.forEach((p, i) => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    p.dy += 0.02;
+                    p.life -= 1;
+                    p.size *= 0.985;
+                    if (p.life <= 0 || p.size < 0.4) {
+                        particles.splice(i, 1);
+                    }
+                });
+                requestAnimationFrame(loop);
+            }
+            setInterval(() => {
+                const x = Math.random() * fw.width * 0.9 + fw.width * 0.05;
+                const y = Math.random() * fw.height * 0.45 + fw.height * 0.05;
+                const color = `hsl(${Math.random()*360},100%,60%)`;
+                boom(x, y, color, 80, 7);
+            }, 900);
+            loop();
+        }
+    </script>
+</body>
+
+</html>
